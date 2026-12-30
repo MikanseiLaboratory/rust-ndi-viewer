@@ -184,3 +184,12 @@ pub fn create_native_options() -> eframe::NativeOptions {
         ..Default::default()
     }
 }
+
+/// 映像受信前の待機ラベル文字列を生成する
+pub fn waiting_source_label(source_name: &str) -> String {
+    if source_name.is_empty() {
+        "Waiting for an NDI source...".to_string()
+    } else {
+        format!("Waiting for NDI source \"{source_name}\"...")
+    }
+}
