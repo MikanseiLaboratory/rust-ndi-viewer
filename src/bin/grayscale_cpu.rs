@@ -1,7 +1,9 @@
 use anyhow::Result;
 use arc_swap::ArcSwap;
 use eframe::egui;
-use rust_ndi_viewer::{create_native_options, NdiReceiver, TARGET_SOURCE_NAME};
+use rust_ndi_viewer::{
+    create_native_options, waiting_source_label, NdiReceiver, TARGET_SOURCE_NAME,
+};
 use std::sync::Arc;
 use std::thread;
 
@@ -112,12 +114,9 @@ impl eframe::App for NdiApp {
                 } else {
                     ui.centered_and_justified(|ui| {
                         ui.label(
-                            egui::RichText::new(format!(
-                                "Waiting for NDI Source: {}...",
-                                TARGET_SOURCE_NAME
-                            ))
-                            .color(egui::Color32::WHITE)
-                            .size(32.0),
+                            egui::RichText::new(waiting_source_label(TARGET_SOURCE_NAME))
+                                .color(egui::Color32::WHITE)
+                                .size(32.0),
                         );
                     });
                 }
